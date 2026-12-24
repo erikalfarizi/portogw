@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:#f3f2ee;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;
+  /* taruh foto ruangan di img/room.jpg */
+  background:linear-gradient(#0005,#0005),url('img/room.jpg') center/cover,linear-gradient(#6b655e 70%,#8d8880 70%)}
+button,input,textarea{font:inherit;color:inherit;border:0}
+button{cursor:pointer;background:none}
+.glass{background:#5a555099;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #fff3;border-radius:28px}
+
+nav{flex:none;align-self:center;margin:16px 12px 0;display:flex;align-items:center;gap:6px;padding:4px;white-space:nowrap}
+nav button,.pill{padding:9px 16px;border-radius:99px}
+nav button.on,.solid{background:#f3f2ee;color:#222}
+
+/* margin auto = di tengah kalau muat, bisa di-scroll kalau tidak */
+.page{flex:1;min-height:0;display:none;flex-direction:column;align-items:center;gap:24px;padding:20px 16px;overflow:hidden auto}
+.page.on{display:flex}
+.page>:first-child{margin-top:auto}
+.page>:last-child{margin-bottom:auto}
+.page>*{flex-shrink:0}
+
+.stage{--w:min(520px,62vw,75vh);position:relative;width:100%;height:calc(var(--w)*.67);perspective:1600px;touch-action:pan-y}
+.card{position:absolute;left:50%;top:0;width:var(--w);height:100%;margin-left:calc(var(--w)/-2);border-radius:22px;border:1px solid #fff3;
+  background-size:cover;background-position:center;transition:transform .9s cubic-bezier(.65,0,.25,1),opacity .9s,filter .9s}
+
+.bar{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:18px;max-width:100%}
+#play{width:44px;height:44px;border-radius:50%;flex:none}
+#info{min-width:120px}
+#info b{display:block}#info small{opacity:.7}
+#thumbs{position:relative;display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none}
+#thumbs button{width:48px;height:40px;flex:none;border-radius:6px;background-size:cover;border:2px solid transparent}
+#thumbs button.on{border-color:#fff;box-shadow:inset 0 -4px #ff6a45}
+#more{width:44px;height:44px;flex:none;font-size:20px}
+
+.about{width:min(860px,100%);display:flex;gap:30px;padding:14px;align-items:center}
+.photo{width:240px;aspect-ratio:4/5;flex:none;border-radius:18px;background:url('img/foto.jpg') center/cover,linear-gradient(150deg,#47655f,#14181a)}
+h1{font-size:clamp(26px,4vw,46px);line-height:1.12;margin-bottom:16px;overflow-wrap:anywhere}
+p{line-height:1.5}
+.text{flex:1;min-width:0}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(860px,100%)}
+.row div{padding:20px;border-radius:18px}
+.box{width:min(470px,100%);padding:30px}
+form{display:grid;gap:12px}
+input,textarea{width:100%;background:#fff2;border-radius:12px;padding:13px;margin-top:5px}
+textarea{resize:vertical}
+::placeholder{color:#ddd9}
+
+dialog{margin:auto;padding:0;width:min(1100px,94vw);max-height:92vh;max-height:92dvh;background:none;border:0;color:inherit}
+dialog::backdrop{background:#000b}
+.modal{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+#big{aspect-ratio:3/2;align-self:center;border-radius:28px;background:center/cover}
+.side{padding:26px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.side h1{font-size:clamp(24px,3vw,38px);margin:0}
+.side button{padding:12px;border-radius:99px;background:#fff2}
+.side button.solid{background:#f3f2ee}
+
+/* ===== Tablet ===== */
+@media(max-width:900px){
+  .stage{--w:min(520px,68vw,75vh)}
+  .bar{display:grid;grid-template-columns:auto 1fr auto auto;width:min(480px,100%)}
+  #thumbs{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%}
+  .about{gap:20px}
+  .photo{width:200px}
+  .modal{grid-template-columns:1fr}
+  #big{width:min(100%,75vh);justify-self:center}
+}
+
+/* ===== Mobile ===== */
+@media(max-width:600px){
+  nav{flex-wrap:wrap;justify-content:center;border-radius:22px;width:calc(100% - 24px);max-width:360px}
+  nav b{flex-basis:100%;text-align:center}
+  nav button{flex:1;padding:10px 8px}
+  .stage{--w:min(76vw,75vh);height:calc(var(--w)*.95)}
+  #time{font-size:14px}
+  .about{flex-direction:column;text-align:center;padding:14px 14px 24px}
+  .photo{width:100%;max-width:240px}
+  .row{grid-template-columns:1fr}
+  .box{padding:22px}
+  .side{padding:20px}
+}
+
+/* ===== HP posisi miring (layar pendek) ===== */
+@media(orientation:landscape) and (max-height:500px){
+  nav{flex-wrap:nowrap;margin-top:8px;width:auto;max-width:calc(100% - 24px)}
+  nav b{flex-basis:auto}
+  .page{gap:12px;padding-block:12px}
+  .stage{--w:min(520px,60vw,68vh);height:calc(var(--w)*.67)}
+}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+/* ===== Parallax & kilauan ===== */
+html{background:#6b655e}
+body{background:none}
+body::before{content:"";position:fixed;inset:-32px;z-index:-1;
+  background:linear-gradient(#0005,#0005),url('img/room.jpg') center/cover,linear-gradient(#6b655e 70%,#8d8880 70%);
+  translate:calc(var(--px,0)*-24px) calc(var(--py,0)*-18px)}
+body::before,nav,.stage,.bar,.about,.row,.box{transition:translate .35s ease-out}
+nav{translate:calc(var(--px,0)*6px) calc(var(--py,0)*4px)}
+.stage{translate:calc(var(--px,0)*22px) calc(var(--py,0)*12px)}
+.bar{translate:calc(var(--px,0)*10px) calc(var(--py,0)*6px)}
+.about{translate:calc(var(--px,0)*14px) calc(var(--py,0)*8px)}
+.row{translate:calc(var(--px,0)*20px) calc(var(--py,0)*10px)}
+.box{translate:calc(var(--px,0)*12px) calc(var(--py,0)*8px)}
+.photo,#big{position:relative}
+.card::after,.photo::after,#big::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#fff7,transparent 65%)}
+@media(hover:hover){
+  .card:hover::after,.photo:hover::after,#big:hover::after{opacity:1}
+  .glass:hover{background-image:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),#fff4,transparent 70%)}
+}
+</style>
+</head>
+<body>
+<nav class="glass">
+  <b class="pill">Erik Alfarizi</b>
+  <button class="on" data-p="work">Work</button>
+  <button data-p="about">About</button>
+  <button data-p="contact">Contact</button>
+</nav>
+
+<main id="work" class="page on">
+  <div class="stage" id="stage"></div>
+  <div class="bar glass">
+    <button id="play" class="solid" aria-label="Putar atau jeda">▶</button>
+    <div id="info"></div>
+    <div id="thumbs"></div>
+    <span id="time">00:00</span>
+    <button id="more" aria-label="Detail proyek">ⓘ</button>
+  </div>
+</main>
+
+<main id="about" class="page">
+  <section class="about glass">
+    <div class="photo"></div>
+    <div class="text"><h1>Halo! Saya Erik Alfarizi, seorang creative designer</h1><p>Saya fokus pada Graphic Design, UI/UX, dan Visual Design dengan terus mengeksplorasi ide kreatif untuk menghasilkan karya yang menarik dan bermakna</p></div>
+  </section>
+  <div class="row">
+    <div class="glass"><h3>Graphic Design</h3><p>Branding, poster, dan materi promosi</p></div>
+    <div class="glass"><h3>UI/UX Design</h3><p>Wireframe, desain web, dan aplikasi</p></div>
+    <div class="glass"><h3>Visual Identity</h3><p>Typography, layout, dan aset kreatif</p></div>
+  </div>
+</main>
+
+<main id="contact" class="page">
+  <section class="box glass"><h1>Punya proyek desain?</h1><p>email@kamu.com</p></section>
+  <form class="box glass" id="form">
+    <label>Nama<input name="nama" required placeholder="Nama kamu"></label>
+    <label>Email<input name="email" type="email" required placeholder="kamu@email.com"></label>
+    <label>Proyek<textarea name="pesan" rows="4" required placeholder="Ceritakan proyeknya"></textarea></label>
+    <button class="pill solid">Kirim lewat email</button>
+  </form>
+</main>
+
+<dialog id="modal">
+  <div class="modal">
+    <div id="big"></div>
+    <div class="side glass">
+      <small id="num"></small><h1 id="title"></h1><p id="desc"></p>
+      <button class="solid" id="next">Proyek berikutnya</button>
+      <button id="close">Tutup</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// Ganti data di sini. Gambar: img/1.jpg, img/2.jpg, dst.
+// Kalau gambar belum ada, warna gradasi yang tampil.
+const data = [
+  ['Typography','#1f2d1c','#d9d3b0', 'Eksplorasi huruf dan tata letak teks yang berkarakter.'],
+  ['UI/UX Design','#0d1b33','#e8a9a0', 'Rancangan antarmuka aplikasi, dari wireframe sampai prototipe.'],
+  ['Social Media Design','#4a2618','#e59a52', 'Desain konten feed dan story untuk promosi.'],
+  ['Packaging Design','#3b6a86','#d8a96a', 'Desain kemasan produk yang fungsional dan estetik.'],
+  ['Food Poster','#1c332b','#8fa69a', 'Materi promosi untuk produk makanan.'],
+  ['Logo & Branding','#2a0f08','#d9691f', 'Pembuatan logo dan identitas merek lintas media.'],
+  ['3D Render','#14101c','#b5563f', 'Pemodelan dan visualisasi objek tiga dimensi.'],
+  ['Jersey','#04223f','#e89a2c', 'Desain jersey tim dengan motif khusus.']
+].map(([nama,a,b,desc],i)=>({nama, desc,
+  bg:`url('img/${i+1}.jpg'), linear-gradient(160deg, ${a}, ${b})`}));
+
+const $ = id => document.getElementById(id);
+const n = data.length;
+let aktif = 0, timer = null, detik = 0;
+
+const buat = (induk, tag, i, klik) => {
+  const el = document.createElement(tag);
+  el.style.backgroundImage = data[i].bg;
+  el.setAttribute('aria-label', data[i].nama);
+  el.onclick = klik;
+  induk.append(el);
+  return el;
+};
+// klik gambar samping = geser ke tengah, klik gambar tengah = buka detail
+const cards = data.map((_,i) => buat($('stage'),'button',i, () => i===aktif ? buka() : pilih(i)));
+const thumbs = data.map((_,i) => buat($('thumbs'),'button',i, () => pilih(i)));
+cards.forEach(c => c.className = 'card');
+
+function pilih(i){
+  aktif = (i+n)%n;
+  cards.forEach((c,j) => {
+    let o = (j-aktif+n)%n; if(o > n/2) o -= n;   // posisi relatif, berputar
+    const a = Math.abs(o), s = Math.sign(o);
+    c.style.transform = `translateX(${s*[0,62,108,140][Math.min(a,3)]}%) scale(${1-Math.min(a,3)*.08}) rotateY(${-s*12}deg)`;
+    c.style.zIndex = 10-a;
+    c.style.opacity = a>2 ? 0 : 1;
+    c.style.pointerEvents = a>2 ? 'none' : 'auto';
+    c.style.filter = `brightness(${1-a*.15})`;
+    c.tabIndex = a>2 ? -1 : 0;
+  });
+  thumbs.forEach((t,j) => t.classList.toggle('on', j===aktif));
+  // thumbnail aktif selalu terlihat di layar sempit
+  const t = thumbs[aktif], wadah = $('thumbs');
+  wadah.scrollTo({left: t.offsetLeft - (wadah.clientWidth - t.offsetWidth)/2, behavior:'smooth'});
+  const d = data[aktif];
+  $('info').innerHTML = `<b>${d.nama}</b><small>Klien, 2026</small>`;
+  $('big').style.backgroundImage = d.bg;
+  $('num').textContent = `Proyek ${aktif+1} dari ${n}`;
+  $('title').textContent = d.nama;
+  $('desc').textContent = d.desc;
+}
+function jeda(){ clearInterval(timer); timer = null; $('play').textContent = '▶'; }
+function buka(){ jeda(); $('modal').showModal(); }
+
+$('play').onclick = () => {
+  if(timer) return jeda();
+  $('play').textContent = '❚❚';
+  timer = setInterval(() => {
+    detik++;
+    $('time').textContent = new Date(detik*1000).toISOString().slice(14,19);
+    if(detik % 2 === 0) pilih(aktif+1);
+  }, 1000);
+};
+$('more').onclick = buka;
+$('next').onclick = () => pilih(aktif+1);
+$('close').onclick = () => $('modal').close();
+addEventListener('keydown', e => {
+  if(e.target.matches('input,textarea') || !$('work').classList.contains('on')) return;
+  if(e.key==='ArrowRight') pilih(aktif+1);
+  if(e.key==='ArrowLeft') pilih(aktif-1);
+});
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  jeda();
+  document.querySelectorAll('nav button,.page').forEach(e => e.classList.remove('on'));
+  b.classList.add('on'); $(b.dataset.p).classList.add('on');
+});
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  location.href = `mailto:alfarizirtik2@gmail.com?subject=${encodeURIComponent('Proyek dari '+f.get('nama'))}&body=${encodeURIComponent(f.get('pesan')+'\n\n'+f.get('email'))}`;
+};
+// geser lewat scroll mouse / touchpad
+let terakhir = 0;
+$('work').addEventListener('wheel', e => {
+  if(e.target.closest('#thumbs')) return;
+  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  // kalau halaman bisa di-scroll (layar pendek), biarkan scroll biasa
+  if($('work').scrollHeight > $('work').clientHeight && !e.target.closest('#stage')) return;
+  e.preventDefault();
+  const kini = Date.now();
+  if(Math.abs(d) < 15 || kini - terakhir < 700) return;  // satu gambar per geseran
+  terakhir = kini;
+  pilih(aktif + Math.sign(d));
+}, {passive:false});
+
+// usap di layar sentuh (hanya usapan mendatar)
+let awalX = 0, awalY = 0;
+$('stage').addEventListener('touchstart', e => {
+  awalX = e.touches[0].clientX; awalY = e.touches[0].clientY;
+}, {passive:true});
+$('stage').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - awalX;
+  const dy = e.changedTouches[0].clientY - awalY;
+  if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) pilih(aktif - Math.sign(dx));
+});
+
+pilih(0);
+
+// kilauan & parallax, hanya untuk mouse / touchpad
+const diam = matchMedia('(prefers-reduced-motion: reduce)');
+addEventListener('pointermove', e => {
+  if(e.pointerType !== 'mouse') return;
+  const el = e.target.closest('.card,.photo,#big,.glass');
+  if(el){
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }
+  if(diam.matches) return;
+  const akar = document.documentElement.style;
+  akar.setProperty('--px', (e.clientX/innerWidth - .5)*2);   // -1 sampai 1
+  akar.setProperty('--py', (e.clientY/innerHeight - .5)*2);
+});
+// kembali ke tengah saat kursor keluar jendela
+document.documentElement.addEventListener('pointerleave', () => {
+  document.documentElement.style.setProperty('--px', 0);
+  document.documentElement.style.setProperty('--py', 0);
+});
+</script>
+</body>
+</html>
